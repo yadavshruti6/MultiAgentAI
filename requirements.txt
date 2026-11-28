@@ -1,0 +1,4 @@
+# No third-party dependencies.
+# This project uses only the Python 3.8+ standard library
+# (datetime) plus its own local modules (agents/, memory/, utils/).
+# Install nothing — just run:  python main.py

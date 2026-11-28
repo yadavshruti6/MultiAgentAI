@@ -1,6 +1,6 @@
 # Developed by Shruti Yadav
 # GitHub: https://github.com/yadavshruti6
-# Email: shrutiyadav7533@gmail.com
+# Email: shrutiyadav7861@gmail.com
 
 from utils.file_reader import read_file
 from memory.memory_store import log_to_memory, get_memory

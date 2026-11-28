@@ -4,7 +4,7 @@ A Modular Multi-Agent AI System to Intelligently Classify and Extract Informatio
 
 - About This Project
 
-This project is a simple yet powerful Multi-Agent AI system that can handle inputs in different formats like *PDF, **JSON, or **Email*. It intelligently classifies the input type and the user's intent—whether it's an Invoice, Request for Quote (RFQ), Complaint, or something else—and then routes the information to the right agent for processing.
+This project is a simple yet powerful Multi-Agent AI system that can handle inputs in different formats like *PDF, **JSON, or **Email*. It classifies the input type with simple rule-based keyword matching and routes the information to the right agent for processing.
 
 The system also keeps a shared memory, so agents can remember important details like who sent the message, what it was about, and when it was received. This helps in maintaining context and allows the agents to work together smoothly.
 
@@ -12,7 +12,7 @@ The system also keeps a shared memory, so agents can remember important details 
 
 - *Classifier Agent:* The brain that decides what the input is and where it should go.
 - *JSON Agent:* Handles structured data from JSON files, cleans it up, and checks for missing information.
-- *Email Agent:* Reads emails, picks out sender info, urgency, and intent, and formats it nicely.
+- *Email Agent:* Reads emails, picks out sender info and urgency, and formats it nicely.
 - *Shared Memory:* Keeps track of all the important info so nothing gets lost between agents.
 
 ## Technologies Used
@@ -71,8 +71,8 @@ About Me
 
 I am Shruti Yadav, an Electronics and Communication Engineering student at IIIT Kota. I am passionate about AI and full-stack development, and this project is a reflection of my enthusiasm for building smart systems that can automate and simplify real-world tasks.
 
-Feel free to reach out to me at shrutiyadav7533@gmail.com or visit my GitHub profile yadavshruti6.
+Feel free to reach out to me at shrutiyadav7861@gmail.com or visit my GitHub profile yadavshruti6.
 =======
 # MultiAgentAI
-A clean, modular AI system with multiple intelligent agents for classifying and processing emails, JSON, and documents. Designed for efficient data extraction, intent recognition, and collaborative memory logging. Perfect for showcasing real-world AI and automation skills.
+A clean, modular AI system with multiple intelligent agents for classifying and processing emails, JSON, and documents. Designed for efficient data extraction, rule-based routing, and collaborative memory logging. Perfect for showcasing real-world AI and automation skills.
 >>>>>>> 32ac9ff0123d15e0dc692fbad71fb6afc4484c62
