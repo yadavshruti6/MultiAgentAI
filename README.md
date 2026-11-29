@@ -1,9 +1,9 @@
 # Multi-Agent AI System
-A Modular Multi-Agent AI System to Intelligently Classify and Extract Information from Diverse Input Formats like Email, JSON, and PDF.
+A Modular Multi-Agent AI System to Intelligently Classify and Extract Information from Diverse Input Formats like Email and JSON.
 
 - About This Project
 
-This project is a simple yet powerful Multi-Agent AI system that can handle inputs in different formats like *PDF, **JSON, or **Email*. It classifies the input type with simple rule-based keyword matching and routes the information to the right agent for processing.
+This project is a simple yet powerful Multi-Agent AI system that can handle inputs in different formats like **JSON or **Email**. It classifies the input type with simple rule-based keyword matching and routes the information to the right agent for processing.
 
 The system also keeps a shared memory, so agents can remember important details like who sent the message, what it was about, and when it was received. This helps in maintaining context and allows the agents to work together smoothly.
 
@@ -17,21 +17,21 @@ The system also keeps a shared memory, so agents can remember important details 
 ## Technologies Used
 
 - Python 3.x (main programming language)
-- OpenAI or open-source Large Language Models for natural language processing
-- Redis or SQLite for fast and easy shared memory storage
-- Libraries for reading PDFs, parsing JSON, and processing emails
+- Python standard library only — no third-party dependencies (see `requirements.txt`)
+- In-memory shared memory store (`memory/memory_store.py`); no LLM, database, or external service is used
+- Rule-based keyword matching for classification; JSON parsing and email text processing with the standard library
 
 ## How This Project Is Organized
 
-multi_agent_ai_system/ │ ├── agents/                # All the agents live here │   ├── classifier_agent.py │   ├── email_agent.py │   └── json_agent.py │ ├── memory/                # Shared memory module │   └── memory_store.py │ ├── sample_inputs/         # Example files for testing │   ├── sample_email.txt │   ├── sample_invoice.json │   └── sample_invoice.pdf │ ├── outputs/               # Logs and processed output stored here │ ├── utils/                 # Helper functions used throughout │   └── helper_functions.py │ ├── main.py                # Entry point to run the system └── README.md
+multi_agent_ai_system/ │ ├── agents/                # All the agents live here │   ├── classifier_agent.py │   ├── email_agent.py │   └── json_agent.py │ ├── memory/                # Shared memory module │   └── memory_store.py │ ├── sample_inputs/         # Example files for testing │   ├── sample_email.txt │   └── sample_invoice.json │ ├── utils/                 # Helper functions used throughout │   └── file_reader.py │ ├── main.py                # Entry point to run the system └── README.md
 
 ## How to Run This Project
 
 1. First, clone this repo:
 
 ```bash
-git clone https://github.com/yadavshruti6/multi_agent_ai_system.git
-cd multi_agent_ai_system
+git clone https://github.com/yadavshruti6/MultiAgentAI.git
+cd MultiAgentAI
 
 2. Set up a virtual environment and install the dependencies:
 
@@ -42,13 +42,13 @@ source .venv/bin/activate      # On Linux or macOS
 .venv\Scripts\activate         # On Windows
 pip install -r requirements.txt
 
-3. Run the system with your input file:
+3. Run the system (it processes the bundled email and JSON samples and prints the memory log):
 
 
 
-python main.py --input sample_inputs/sample_email.txt
+python main.py
 
-You can replace the input file with any sample JSON or PDF to see how it works.
+Note: `main.py` takes no `--input` flag — it reads `sample_inputs/sample_email.txt` and a hardcoded JSON sample. PDF input is not supported.
 
 Sample Output
 
