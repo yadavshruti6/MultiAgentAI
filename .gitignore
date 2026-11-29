@@ -1,0 +1,6 @@
+# Environment variables — never commit real secrets
+.env
+
+# Python bytecode
+__pycache__/
+*.pyc
