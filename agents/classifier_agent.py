@@ -1,7 +1,7 @@
 # agents/classifier_agent.py
 
 class ClassifierAgent:
-    def _init_(self, memory):
+    def __init__(self, memory):
         """
         Initialize the ClassifierAgent with a memory object.
 
@@ -52,8 +52,15 @@ class ClassifierAgent:
             elif "rfq" in lowered_input:
                 intent = "RFQ"
 
-            # Log the detected format and intent into memory for tracking
-            self.memory.log({"format": format_type, "intent": intent})
+            # Log the detected format and intent into memory for tracking.
+            # memory_store exposes log_to_memory(source, format, intent, extracted_data);
+            # pass the memory_store module as `memory` when constructing this agent.
+            self.memory.log_to_memory(
+                "classifier_input",
+                format_type,
+                intent,
+                {"format": format_type, "intent": intent},
+            )
 
             # Return the results
             return format_type, intent
