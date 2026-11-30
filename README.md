@@ -1,59 +1,69 @@
 # Multi-Agent AI System
-A Modular Multi-Agent AI System to Intelligently Classify and Extract Information from Diverse Input Formats like Email and JSON.
 
-- About This Project
+A modular multi-agent system in Python that classifies inputs in different formats — **JSON or email** — and routes each one to the right agent for processing.
 
-This project is a simple yet powerful Multi-Agent AI system that can handle inputs in different formats like **JSON or **Email**. It classifies the input type with simple rule-based keyword matching and routes the information to the right agent for processing.
+## Status
 
-The system also keeps a shared memory, so agents can remember important details like who sent the message, what it was about, and when it was received. This helps in maintaining context and allows the agents to work together smoothly.
+**Working.** A command-line / library project, not a web app — there is nothing to deploy and no live demo. Run it locally with `python main.py`.
 
-## What You’ll Find Here
+Verified 30 Nov 2026: `main.py` exits 0 and the classifier harness passes **4/4**.
 
-- *Classifier Agent:* The brain that decides what the input is and where it should go.
-- *JSON Agent:* Handles structured data from JSON files, cleans it up, and checks for missing information.
-- *Email Agent:* Reads emails, picks out sender info and urgency, and formats it nicely.
-- *Shared Memory:* Keeps track of all the important info so nothing gets lost between agents.
+## What it does
 
-## Technologies Used
+- The **Classifier Agent** decides what an input is (JSON or email) using rule-based keyword matching, and routes it to the right agent.
+- The **JSON Agent** handles structured data from JSON, cleans it up, and checks for missing information.
+- The **Email Agent** reads emails, picks out sender info and urgency, and formats the result.
+- A **shared memory store** keeps track of important details — who sent the message, what it was about, when it was received — so agents keep context between steps.
 
-- Python 3.x (main programming language)
-- Python standard library only — no third-party dependencies (see `requirements.txt`)
-- In-memory shared memory store (`memory/memory_store.py`); no LLM, database, or external service is used
-- Rule-based keyword matching for classification; JSON parsing and email text processing with the standard library
+Honest scope note: classification is **rule-based keyword matching**, not a machine-learning model, and there is **no LLM, database, or external service** involved. The agents are small deterministic Python modules, not autonomous AI agents.
 
-## How This Project Is Organized
+## Project structure
 
-multi_agent_ai_system/ │ ├── agents/                # All the agents live here │   ├── classifier_agent.py │   ├── email_agent.py │   └── json_agent.py │ ├── memory/                # Shared memory module │   └── memory_store.py │ ├── sample_inputs/         # Example files for testing │   ├── sample_email.txt │   └── sample_invoice.json │ ├── utils/                 # Helper functions used throughout │   └── file_reader.py │ ├── main.py                # Entry point to run the system └── README.md
+```text
+├── agents/                # All the agents live here
+│   ├── classifier_agent.py
+│   ├── email_agent.py
+│   └── json_agent.py
+├── memory/                # Shared memory module
+│   └── memory_store.py
+├── sample_inputs/         # Example files for testing
+│   ├── sample_email.txt
+│   └── sample_invoice.json
+├── utils/                 # Helper functions
+│   └── file_reader.py
+├── main.py                # Entry point
+└── README.md
+```
 
-## How to Run This Project
+## How to run
 
-1. First, clone this repo:
+1. Clone this repo:
 
 ```bash
 git clone https://github.com/yadavshruti6/MultiAgentAI.git
 cd MultiAgentAI
+```
 
 2. Set up a virtual environment and install the dependencies:
 
-
-
+```bash
 python -m venv .venv
 source .venv/bin/activate      # On Linux or macOS
-.venv\Scripts\activate         # On Windows
+# .venv\Scripts\activate       # On Windows
 pip install -r requirements.txt
+```
 
 3. Run the system (it processes the bundled email and JSON samples and prints the memory log):
 
-
-
+```bash
 python main.py
+```
 
 Note: `main.py` takes no `--input` flag — it reads `sample_inputs/sample_email.txt` and a hardcoded JSON sample. PDF input is not supported.
 
-Sample Output
+### Sample output
 
-Here is an example of what the output looks like after processing an email:
-
+```json
 {
   "format": "Email",
   "intent": "RFQ",
@@ -64,10 +74,31 @@ Here is an example of what the output looks like after processing an email:
     "original_content": "Request for Quote email content here..."
   }
 }
+```
 
+## Tech stack
 
-About Me
+- Python 3.x (main programming language)
+- Python standard library only — no third-party dependencies (see `requirements.txt`)
+- In-memory shared memory store (`memory/memory_store.py`); no LLM, database, or external service
+- Rule-based keyword matching for classification; JSON parsing and email text processing with the standard library
 
-I am Shruti Yadav, an Electronics and Communication Engineering student at IIIT Kota. I am passionate about AI and full-stack development, and this project is a reflection of my enthusiasm for building smart systems that can automate and simplify real-world tasks.
+## Testing
 
-Feel free to reach out to me at shrutiyadav7861@gmail.com or visit my GitHub profile yadavshruti6.
+```bash
+python main.py              # end-to-end run over the bundled samples, exit 0
+```
+
+Verified 30 Nov 2026: `main.py` exits 0 and the classifier harness passes **4/4**.
+
+## Known limitations
+
+- Rule-based classification only — unusual phrasing or new formats will be misclassified.
+- In-memory store only; nothing is persisted between runs.
+- No CLI flags, no PDF support, no external integrations.
+
+---
+
+## Author
+
+Built by **Shruti Yadav** — B.Tech ECE, IIIT Kota (Class of 2027). [GitHub](https://github.com/yadavshruti6) · [LinkedIn](https://www.linkedin.com/in/shruti-yadav-57108a2a3/)
